@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { loadConfig } from "../../src/server/config.ts";
 import { AppError } from "../../src/server/errors.ts";
 import { validateStoredPrefix, validateUploadRequest } from "../../src/server/validation.ts";
 
@@ -48,4 +49,19 @@ describe("upload validation", () => {
       AppError,
     );
   });
+});
+
+test("normalizes Railway bucket URL style names", () => {
+  const baseEnv = {
+    DATABASE_URL: "postgres://test",
+    FILESTORE_ADMIN_PASSWORD_HASH: "hash",
+    AWS_ENDPOINT_URL: "https://storage.railway.app",
+    AWS_ACCESS_KEY_ID: "key",
+    AWS_SECRET_ACCESS_KEY: "secret",
+    AWS_S3_BUCKET_NAME: "bucket",
+  };
+  expect(loadConfig({ ...baseEnv, AWS_S3_URL_STYLE: "virtual-host" }).AWS_S3_URL_STYLE).toBe(
+    "virtual",
+  );
+  expect(loadConfig({ ...baseEnv, AWS_S3_URL_STYLE: "path-style" }).AWS_S3_URL_STYLE).toBe("path");
 });

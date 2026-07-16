@@ -14,7 +14,10 @@ const schema = z.object({
   AWS_SECRET_ACCESS_KEY: z.string().min(1),
   AWS_S3_BUCKET_NAME: z.string().min(1),
   AWS_DEFAULT_REGION: z.string().min(1).default("auto"),
-  AWS_S3_URL_STYLE: z.enum(["path", "virtual"]).default("path"),
+  AWS_S3_URL_STYLE: z
+    .enum(["path", "virtual", "path-style", "virtual-host"])
+    .default("path")
+    .transform((value) => (value.startsWith("path") ? "path" : "virtual")),
   TRUST_PROXY: z.coerce.number().int().min(0).default(1),
 });
 
