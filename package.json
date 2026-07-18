@@ -1,5 +1,5 @@
 {
-  "name": "@coreybain/filestore",
+  "name": "agent-filestore",
   "version": "1.0.0",
   "description": "Agent-first evidence uploads for pull requests and project work.",
   "type": "module",
@@ -26,6 +26,7 @@
   },
   "files": [
     "dist/cli/",
+    "skills/",
     "README.md",
     "LICENSE"
   ],

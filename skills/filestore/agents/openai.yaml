@@ -1,0 +1,4 @@
+interface:
+  display_name: "FileStore"
+  short_description: "Upload agent evidence to FileStore"
+  default_prompt: "Upload the requested evidence to FileStore and return a PR-ready link."

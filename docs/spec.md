@@ -21,7 +21,7 @@ FileStore is an agent-first artifact service for sharing screenshots, recordings
 
 ## CLI contract
 
-- Publish `@coreybain/filestore` with a `filestore` binary.
+- Publish `agent-filestore` with a `filestore` binary.
 - Commands cover authentication, identity, upload, artifact listing/show/update/archive/restore, and group listing/create/update.
 - Upload automatically detects Git and current GitHub pull-request metadata when available, with explicit PR, task group, and Inbox overrides.
 - Output is available as concise human text and a stable JSON shape containing the artifact ID, public URL, Markdown, group, MIME type, byte size, and SHA-256.

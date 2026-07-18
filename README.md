@@ -15,9 +15,9 @@ FileStore publishes immutable evidence files for pull requests and project work.
 After the first package release:
 
 ```sh
-bunx @coreybain/filestore auth set <api-key>
-bunx @coreybain/filestore upload ./evidence.png
-bunx @coreybain/filestore artifacts list
+bunx agent-filestore@latest auth set <api-key>
+bunx agent-filestore@latest upload ./evidence.png
+bunx agent-filestore@latest artifacts list
 ```
 
 The uploader detects the Git repository, branch, commit, and current GitHub pull request when `git` and `gh` are available. Override that context with `--pr`, `--group`, `--group-url`, or `--no-pr`. Add `--json` for agent-safe structured output.
