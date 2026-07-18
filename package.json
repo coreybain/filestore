@@ -1,6 +1,6 @@
 {
   "name": "agent-filestore",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Agent-first evidence uploads for pull requests and project work.",
   "type": "module",
   "license": "MIT",
